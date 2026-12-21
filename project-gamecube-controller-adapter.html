@@ -131,6 +131,14 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
 .pn a small{font-weight:500;color:var(--muted);font-size:13px}
 .pn .nx{text-align:right;align-items:flex-end}
 .pn .all{color:var(--red)}
+.flow,.shot{margin:16px 0 0}
+.flow svg{display:block;width:100%;height:auto;color:var(--ink)}
+.flow .bx{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.flow .bx.hi{stroke:var(--red);stroke-width:2.5}
+.flow .mt{fill:var(--muted)}
+.shot a{display:block}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.body section>p+p{margin-top:12px}
 @media(max-width:560px){.pn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pn .all{grid-column:1/-1;grid-row:2;justify-self:center}}
 </style>
 </head><body>
@@ -151,20 +159,50 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
 </header>
 <main class="band" id="top">
  <div class="wrap">
-  <div class="ptop"><h1>GameCube Controller Adapter<span>.</span></h1><div class="sub">Personal Project<i></i>Version 1.1</div></div>
+  <div class="ptop"><h1>GameCube Controller Adapter</h1><div class="sub">Personal Project<i></i>Version 1.1</div><div class="btns" style="justify-content:center;margin-top:20px"><a class="btn main" href="https://github.com/sd167-boop/-Drev-GC-Adapter" style="gap:10px"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View code on GitHub</a></div></div>
   <figure class="hero-photo"><img src="adapter-v1-1.jpg" alt="Version 1.1 of the GameCube controller adapter on a soldered perfboard next to a GameCube controller" style="object-position:50% 75%"><figcaption>Version 1.1: soldered perfboard built around an RP2040-Zero</figcaption></figure>
   <div class="body">
-   <section><h2>The Project<span>.</span></h2><p>A custom adapter for GameCube controllers, now on its second version.</p></section>
-   <section><h2>What I Did<span>.</span></h2><ul><li>Version 1.0: prototyped on a breadboard with a Raspberry Pi Pico 2 W, with the controller cable split out and wired to the board</li><li>Version 1.1: moved to a soldered perfboard built around a compact RP2040-Zero, with status LEDs and a pushbutton</li></ul></section>
-   <section><h2>Photos<span>.</span></h2><div class="gal"><figure><img src="adapter-v1-0.jpg" alt="Version 1.0: breadboard prototype on a Raspberry Pi Pico 2 W" loading="lazy"><figcaption>Version 1.0: breadboard prototype on a Raspberry Pi Pico 2 W</figcaption></figure></div></section>
-   <section><h2>Tools &amp; Skills<span>.</span></h2><div class="tags"><span>RP2040</span><span>Raspberry Pi Pico 2 W</span><span>Perfboard</span><span>Soldering</span></div></section>
+   <section><h2>The Project</h2><p>A custom USB adapter that lets an original GameCube controller play on a Nintendo Switch or a PC. Like commercial adapters, one button switches between Switch and PC mode, and a status LED shows the mode and whether a controller is connected. It is now on its second hardware version.</p></section>
+   <section><h2>What I Did</h2><ul><li>Version 1.0: prototyped on a breadboard with a Raspberry Pi Pico 2 W, with the controller cable split out and wired to the board</li><li>Version 1.1: moved to a soldered perfboard built around a compact RP2040-Zero, with status LEDs and a pushbutton</li><li>Implemented the GameCube controller protocol on the RP2040's programmable I/O (PIO), meeting its microsecond-level timing in hardware</li><li>Built three USB modes into one firmware: a Switch-compatible adapter, a standard PC gamepad, and a developer mode that streams live data over USB serial</li><li>Designed the user interface around a single button and LED: tap to swap modes, hold for developer mode, blink patterns for status, with the chosen mode saved to flash</li><li>Built browser-based tools to debug and test the adapter: a live dashboard of inputs and signal health, and a latency test against a commercial adapter</li></ul></section>
+   <section><h2>How It Works</h2>
+    <figure class="flow"><svg viewBox="0 0 760 170" role="img" aria-label="Signal path: GameCube controller, single-wire Joybus link, RP2040 with PIO and firmware, USB, Nintendo Switch or PC">
+     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+     <g font-family="Inter,system-ui,sans-serif" text-anchor="middle" fill="currentColor">
+      <rect x="10" y="40" width="170" height="80" rx="12" class="bx"/><text x="95" y="76" font-size="17" font-weight="600">GameCube</text><text x="95" y="98" font-size="17" font-weight="600">controller</text>
+      <rect x="295" y="25" width="170" height="110" rx="12" class="bx hi"/><text x="380" y="66" font-size="17" font-weight="600">RP2040-Zero</text><text x="380" y="90" font-size="14" class="mt">PIO: protocol timing</text><text x="380" y="110" font-size="14" class="mt">CPU: USB + mode logic</text>
+      <rect x="580" y="40" width="170" height="80" rx="12" class="bx"/><text x="665" y="76" font-size="17" font-weight="600">Nintendo Switch</text><text x="665" y="98" font-size="17" font-weight="600">or PC</text>
+      <line x1="186" y1="80" x2="287" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><line x1="289" y1="80" x2="188" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+      <text x="237" y="64" font-size="13" font-weight="600">Joybus</text><text x="237" y="104" font-size="12" class="mt">1 wire, 3.3 V</text>
+      <line x1="471" y1="80" x2="572" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+      <text x="522" y="64" font-size="13" font-weight="600">USB</text><text x="522" y="104" font-size="12" class="mt">1000 Hz</text>
+      <text x="380" y="162" font-size="13" class="mt">Mode button + status LED</text><line x1="380" y1="138" x2="380" y2="146" stroke="currentColor" stroke-width="2"/>
+     </g></svg>
+     <figcaption>Signal path from the controller to the console or computer</figcaption></figure>
+    <p>The GameCube controller talks over a single shared data wire using a protocol called Joybus. Every bit lasts 4&nbsp;µs and is encoded in how long the line is pulled low: 1&nbsp;µs for a 1, 3&nbsp;µs for a 0. The adapter sends a poll command and the controller answers with 8 bytes of buttons, sticks and triggers.</p>
+    <p>Those timings are too tight to hit reliably from regular code, so the protocol runs on one of the RP2040's PIO state machines: small hardware co-processors that toggle pins on exact clock cycles. The main CPU just hands it a command and collects the reply, then translates the data into whichever USB report the current mode needs, about once every millisecond.</p>
+    <p>On a Switch, the adapter identifies itself the same way as the official GameCube adapter, so the console accepts it without any setup. On a PC, it appears as a standard gamepad. A developer mode swaps the USB identity for a serial port that streams raw controller data to a browser dashboard.</p>
+   </section>
+   <section><h2>Testing &amp; Results</h2>
+    <p>To check that the adapter keeps up with a commercial one, I built a browser-based test that timestamps every USB report while the control stick is spun in circles, and ran it on my adapter and on a Mayflash GameCube adapter, both in PC mode.</p>
+    <figure class="shot"><a href="adapter-latency-report.png"><img src="adapter-latency-report.png" alt="Latency report comparing drev-gc-adapter and a Mayflash adapter: 1.32 ms vs 9.40 ms average added delay, 999 Hz vs 500 Hz USB report rate, 1.31 ms vs 8.82 ms jitter" loading="lazy"></a><figcaption>Latency comparison against a Mayflash adapter: 10-second stick-spin test, Chrome WebHID, PC mode</figcaption></figure>
+    <figure class="shot"><a href="adapter-latency-charts.png"><img src="adapter-latency-charts.png" alt="Histogram of time between fresh updates, with my adapter tightly clustered near 1 ms and the Mayflash spread out to 40 ms, plus bars for average and worst-case added delay" loading="lazy"></a><figcaption>Left: how often new controller data arrived. Right: average and worst-case added delay</figcaption></figure>
+    <ul><li>Reports at 1000 Hz, twice the Mayflash's 500 Hz</li><li>Median time between fresh updates of 1.0 ms vs 3.3 ms</li><li>Much steadier timing: 1.3 ms of jitter vs 8.8 ms</li></ul>
+   </section>
+   <section><h2>Challenges</h2><ul>
+    <li><b>An invisible adapter.</b> My browser dashboard couldn't find the adapter even though it was plugged in. Checking the Windows device list showed it was in Switch mode, where its USB driver hides it from the browser. I added a developer mode, entered by holding the button for two seconds, that gives the adapter a separate USB identity the browser can open.</li>
+    <li><b>Microsecond timing.</b> Joybus bits are only 4&nbsp;µs long, and a missed edge means a dropped poll. Moving the protocol onto a PIO state machine made the timing exact, and the dashboard's signal-health counter confirmed zero dropped polls while testing.</li>
+    <li><b>Losing an LED.</b> The blue status LED burned out partway through the build. Instead of rewiring, I redesigned the status signals around the red LED alone: solid, double-blink and pulsing patterns for each mode, and an even blink when no controller is connected.</li>
+    <li><b>Testing the test.</b> The first latency results showed far fewer samples for the Mayflash than for my adapter, which made its average delay look worse than it really is. I report the measurements that don't depend on sample count (report rate, median interval and jitter) and plan to re-run the comparison with longer captures.</li>
+   </ul></section>
+   <section><h2>Photos</h2><div class="gal"><figure><img src="adapter-v1-0.jpg" alt="Version 1.0: breadboard prototype on a Raspberry Pi Pico 2 W" loading="lazy"><figcaption>Version 1.0: breadboard prototype on a Raspberry Pi Pico 2 W</figcaption></figure></div></section>
+   <section><h2>Tools &amp; Skills</h2><div class="tags"><span>RP2040</span><span>Raspberry Pi Pico 2 W</span><span>C</span><span>PIO</span><span>USB HID</span><span>TinyUSB</span><span>Perfboard</span><span>Soldering</span></div></section>
   </div>
   <nav class="pn" aria-label="More projects"><a href="project-university-rover-challenge-rover.html"><small>← Previous</small>University Rover Challenge Rover</a><a class="all" href="projects.html">All Projects</a><a class="nx" href="project-hybrid-videogame-controller.html"><small>Next →</small>Hybrid Videogame Controller</a></nav>
  </div>
 </main>
 <footer class="band" id="contact">
   <div class="wrap">
-    <div><h2>Let's Talk.</h2><p>Robotics, embedded systems, internships — reach me at sd167@rice.edu.</p></div>
+    <div><h2>Let's Talk</h2><p>Robotics, embedded systems, internships — reach me at sd167@rice.edu.</p></div>
     <div class="btns" style="margin:0">
       <a class="btn main" href="mailto:sd167@rice.edu">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/sean-drzewiczewski/">LinkedIn</a>

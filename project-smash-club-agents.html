@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lab Report Helper · Sean Drzewiczewski</title>
+<title>Smash Club Agents · Sean Drzewiczewski</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -151,15 +151,26 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
 </header>
 <main class="band" id="top">
  <div class="wrap">
-  <div class="ptop"><h1>Lab Report Helper</h1><div class="sub">Sample Project<i></i>Swap in your own</div></div>
-  <div class="hero-pic"><svg viewBox="0 0 320 180" role="img" aria-label="Illustration of the Lab Report Helper"><rect x="90" y="22" width="140" height="140" rx="8" fill="#fff"/><path d="M90 30 a8 8 0 0 1 8-8 h124 a8 8 0 0 1 8 8 v6 h-140z" fill="#cfd8dc"/><rect x="106" y="48" width="80" height="8" rx="3" fill="#121212"/><rect x="106" y="62" width="108" height="5" rx="2" fill="#b0bec5"/><rect x="106" y="72" width="96" height="5" rx="2" fill="#b0bec5"/><rect x="106" y="86" width="108" height="60" rx="4" fill="#eceef0"/><path d="M112 136 L130 120 L148 126 L166 104 L184 110 L206 94" fill="none" stroke="#7d8c2f" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div class="ptop"><h1>Smash Club Agents</h1><div class="sub">Rice Super Smash Bros. Club<i></i>President<i></i>Built with Claude Code</div></div>
+  <div class="hero-pic"><svg viewBox="0 0 320 180" role="img" aria-label="Illustration of a tournament bracket feeding into an agent's checklist"><rect x="24" y="28" width="58" height="18" rx="4" fill="#1f4a5e"/><rect x="24" y="60" width="58" height="18" rx="4" fill="#1f4a5e"/><rect x="24" y="102" width="58" height="18" rx="4" fill="#1f4a5e"/><rect x="24" y="134" width="58" height="18" rx="4" fill="#1f4a5e"/><path d="M82 37 H100 V69 H82 M100 53 H112" stroke="#2e6f8e" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M82 111 H100 V143 H82 M100 127 H112" stroke="#2e6f8e" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="112" y="44" width="42" height="18" rx="4" fill="#7d8c2f"/><rect x="112" y="118" width="42" height="18" rx="4" fill="#1f4a5e"/><path d="M154 53 H166 V127 H154 M166 90 H180" stroke="#2e6f8e" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="180" y="38" width="118" height="104" rx="10" fill="#121212"/><rect x="180" y="38" width="118" height="18" rx="9" fill="#2a3238"/><circle cx="193" cy="47" r="3.5" fill="#7d8c2f"/><circle cx="205" cy="47" r="3.5" fill="#d9a441"/><circle cx="217" cy="47" r="3.5" fill="#9fb3bd"/><path d="M194 74 l4 4 l8 -9" fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="70" width="66" height="7" rx="3" fill="#4a5a63"/><path d="M194 96 l4 4 l8 -9" fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="92" width="50" height="7" rx="3" fill="#4a5a63"/><path d="M194 118 l4 4 l8 -9" fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="114" width="60" height="7" rx="3" fill="#4a5a63"/></svg></div>
   <div class="body">
-   <section><h2>The Project</h2><p>Turns raw scope and multimeter data into clean plots and tables.</p></section>
-   <section><h2>What I Did</h2><ul><li>Reads CSV exports from bench instruments</li><li>Generates plots and summary tables automatically</li><li>Saves hours of formatting on every lab</li></ul></section>
-   
-   <section><h2>Tools &amp; Skills</h2><div class="tags"><span>Python</span><span>Data</span><span>Claude</span></div></section>
+   <section><h2>The Project</h2><p>I run Best of the Nest, Rice University's monthly Super Smash Bros. Ultimate tournament. Every event means the same chores: finding a date that doesn't clash with other Houston tournaments, building the sign-up page, making the results graphic and getting the word out. I used Claude Code to turn those chores into skills an AI agent can run when I ask, while I approve anything that goes public.</p></section>
+   <section><h2>What It Does</h2><ul>
+    <li><b>Picks a date.</b> Scans a month of start.gg listings for Ultimate tournaments within 25 miles of Rice, plus Texas events with 150 or more entrants, and recommends the clearest Saturday.</li>
+    <li><b>Builds the tournament page.</b> Clones the last event on start.gg, updates the dates, fees and page text from a template, and stops so I can publish it myself.</li>
+    <li><b>Makes the Top 8 graphic.</b> Turns a finished bracket into a graphic in the club's colors, using each regular's saved character colors.</li>
+    <li><b>Prepares announcements.</b> Pulls together a fact sheet checked against start.gg, so writing the club's announcement takes no looking up.</li>
+   </ul></section>
+   <section><h2>How I Designed It</h2><ul>
+    <li><b>A person approves anything public.</b> The agent never creates or publishes a tournament page without a go-ahead.</li>
+    <li><b>It asks instead of guessing.</b> If a player's character is missing from the bracket data, the agent flags it and asks.</li>
+    <li><b>It plans around missing data.</b> Many weekly tournaments post only a week ahead, so the date checker looks at the last 8 weeks to predict which ones are likely.</li>
+    <li><b>Every skill shares one club profile.</b> Venue, schedule, house rules and branding live in a single file, so the output stays consistent.</li>
+   </ul></section>
+   <section><h2>Tools &amp; Skills</h2><div class="tags"><span>Claude Code</span><span>Agent skills</span><span>Python</span><span>GraphQL</span><span>start.gg API</span><span>Browser automation</span></div></section>
+   <section><h2>Code</h2><p><a href="https://github.com/sd167-boop/smash-club-agents">View smash-club-agents on GitHub</a></p></section>
   </div>
-  <nav class="pn" aria-label="More projects"><a href="project-schematic-review-assistant.html"><small>← Previous</small>Schematic Review Assistant</a><a class="all" href="projects.html">All Projects</a><a class="nx" href="project-university-rover-challenge-rover.html"><small>Next →</small>University Rover Challenge Rover</a></nav>
+  <nav class="pn" aria-label="More projects"><a href="project-servo-drive-fault-hunt.html"><small>← Previous</small>Servo Drive Fault Hunt</a><a class="all" href="projects.html">All Projects</a><a class="nx" href="project-university-rover-challenge-rover.html"><small>Next →</small>University Rover Challenge Rover</a></nav>
  </div>
 </main>
 <footer class="band" id="contact">

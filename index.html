@@ -101,6 +101,13 @@ details ul{margin:0;padding-left:1.1em}
 .job p{margin:0}
 .also{margin:22px 0 0;color:var(--muted);max-width:60em}
 .also b{color:var(--ink)}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lc{background:var(--panel);border-radius:14px;overflow:hidden}
+.lc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.lb{padding:22px 24px 24px}
+.lc h3{font-size:24px}
+.lc p{margin:10px 0 0}
+@media(max-width:720px){.life{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
 
 
@@ -182,7 +189,14 @@ footer p{margin:6px 0 0;color:var(--muted)}
   <div class="wrap">
     <div class="sec-head"><h2>Experience</h2><p>Internships, research and team leadership.</p></div>
     <div id="jobs"></div>
-    <p class="also"><b>Also:</b> President of the Rice Super Smash Bros. Club (membership up 50% year over year), assistant captain of Rice Club Hockey, Beer Bike racer and chug team captain for Chao College, O-Week advisor, and Chao College improvements representative managing a $14K ambiance fund.</p>
+  </div>
+</section>
+
+<section class="band" id="beyond">
+  <div class="wrap">
+    <div class="sec-head"><h2>More than an Engineer</h2><p>The teams and communities I'm part of at Rice.</p></div>
+    <div class="life" id="life"></div>
+    <p class="also"><b>Also:</b> Beer Bike racer and chug team captain for Chao College, and O-Week advisor for new students.</p>
   </div>
 </section>
 
@@ -221,6 +235,12 @@ const jobs=[
  ['logo-robotics.png','Rice University Robotics Club','Electrical Lead & Head of Socials','Sep 2025\u2013present','Lead 10 electrical engineers building the 2026 University Rover Challenge rover; onboard new members and assign them to subsystems.'],
  ['logo-rice.png','EXP Lab, Rice University','Undergraduate Researcher','Jan\u2013May 2026','Designed a compact, directional airflow system for immersive XR environments.']
 ];
+const life=[
+ {t:'Rice Club Hockey',r:'Assistant Captain',w:'Jan 2026\u2013present',d:'I compete with the club against other university teams in the region and manage its website. I also represented Rice in a cultural exchange with the Harbin Institute of Technology in China.'},
+ {t:'Rice Super Smash Bros. Club',r:'President',w:'Sep 2024\u2013present',d:'I run the club\u2019s events, registration and logistics, including Best of the Nest, our monthly tournament. Membership has grown 50% year over year.'},
+ {t:'Chao College Improvements',r:'Improvements Representative',w:'Aug 2026\u2013present',d:'I manage a $14K fund for making our residential college a better place to live, with priorities set by weekly meetings and student feedback. I also helped secure over $100K in new furniture for the common areas.'},
+ {t:'Chao College Powderpuff',r:'Coach',w:'',d:'I coach Chao College\u2019s powderpuff football team.'}
+];
 const skills=[
  ['Boards & Compute','ESP32, Jetson Nano, Raspberry Pi & Pico, Arduino'],
  ['Motors & Controls','Copley Xenus servo and stepper drives, Dynamixel motors, Unitronics PLC/HMI'],
@@ -239,6 +259,7 @@ const card=p=>`<article class="card">${p.img?`<img class="shot" src="${p.img}" a
 document.getElementById('ee').innerHTML=ee.map(card).join('');
 document.getElementById('ai').innerHTML=ai.map(card).join('');
 document.getElementById('jobs').innerHTML=jobs.map(([lg,o,r,dt,x])=>`<div class="job"><div class="org"><img src="${lg}" alt="${o} logo" width="64" height="64"><div><h3>${o}</h3><div class="role">${r}</div><div class="when">${dt}</div></div></div><p>${x}</p></div>`).join('');
+document.getElementById('life').innerHTML=life.map(p=>`<article class="lc">${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`:''}<div class="lb"><h3>${p.t}</h3><div class="role">${p.r}</div>${p.w?`<div class="when">${p.w}</div>`:''}<p>${p.d}</p></div></article>`).join('');
 document.getElementById('skills').innerHTML=skills.map(([h,b])=>`<div><h3>${h}</h3><p>${b}</p></div>`).join('');
 
 for(const r of ['ee','ai']){
@@ -306,7 +327,7 @@ for(const r of ['ee','ai']){
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!R&&'IntersectionObserver' in window){
   const map=[['.nav .wrap','down'],['.hero h1','up'],['.hero p','up'],['.btns.stack .btn','left'],['.portrait','zoom'],
-    ['.sec-head','up'],['.card','up'],['.job','up'],['.also','up'],['.about h2','left'],['.skills>div','up'],['footer .wrap>*','up'],
+    ['.sec-head','up'],['.card','up'],['.job','up'],['.lc','up'],['.also','up'],['.about h2','left'],['.skills>div','up'],['footer .wrap>*','up'],
     ['.rhead>*','up'],['.sheet','left'],['.ph','zoom'],['.phead','up'],['.tile','up'],
     ['.ptop>*','up'],['.hero-photo','zoom'],['.hero-pic','zoom'],['.body section','up'],['.gal figure','up'],['.pn','up']];
   const els=[];

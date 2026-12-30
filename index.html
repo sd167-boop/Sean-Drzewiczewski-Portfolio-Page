@@ -101,13 +101,6 @@ details ul{margin:0;padding-left:1.1em}
 .job p{margin:0}
 .also{margin:22px 0 0;color:var(--muted);max-width:60em}
 .also b{color:var(--ink)}
-.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.lc{background:var(--panel);border-radius:14px;overflow:hidden}
-.lc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.lb{padding:22px 24px 24px}
-.lc h3{font-size:24px}
-.lc p{margin:10px 0 0}
-@media(max-width:720px){.life{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
 
 
@@ -194,8 +187,8 @@ footer p{margin:6px 0 0;color:var(--muted)}
 
 <section class="band" id="beyond">
   <div class="wrap">
-    <div class="sec-head"><h2>More than an Engineer</h2><p>The teams and communities I'm part of at Rice.</p></div>
-    <div class="life" id="life"></div>
+    <div class="sec-head"><h2>More than an Engineer</h2><div class="sh-r"><p>The teams and communities I'm part of at Rice.</p><div class="rnav"><button type="button" id="life-prev" data-rail="life" data-dir="-1" aria-label="Scroll left">←</button><button type="button" id="life-next" data-rail="life" data-dir="1" aria-label="Scroll right">→</button></div></div></div>
+    <div class="rail" id="life" tabindex="0" aria-label="Teams and communities, scroll sideways for more"></div>
     <p class="also"><b>Also:</b> Beer Bike racer and chug team captain for Chao College, and O-Week advisor for new students.</p>
   </div>
 </section>
@@ -236,10 +229,10 @@ const jobs=[
  ['logo-rice.png','EXP Lab, Rice University','Undergraduate Researcher','Jan\u2013May 2026','Designed a compact, directional airflow system for immersive XR environments.']
 ];
 const life=[
- {t:'Rice Club Hockey',r:'Assistant Captain',w:'Jan 2026\u2013present',d:'I compete with the club against other university teams in the region and manage its website. I also represented Rice in a cultural exchange with the Harbin Institute of Technology in China.'},
- {t:'Rice Super Smash Bros. Club',r:'President',w:'Sep 2024\u2013present',d:'I run the club\u2019s events, registration and logistics, including Best of the Nest, our monthly tournament. Membership has grown 50% year over year.'},
- {t:'Chao College Improvements',r:'Improvements Representative',w:'Aug 2026\u2013present',d:'I manage a $14K fund for making our residential college a better place to live, with priorities set by weekly meetings and student feedback. I also helped secure over $100K in new furniture for the common areas.'},
- {t:'Chao College Powderpuff',r:'Coach',w:'',d:'I coach Chao College\u2019s powderpuff football team.'}
+ {u:'beyond-rice-club-hockey.html',t:'Rice Club Hockey',d:'Assistant captain of the club team, playing against other universities in the region.',tags:['Assistant Captain','2026\u2013present']},
+ {u:'beyond-rice-super-smash-bros-club.html',t:'Rice Super Smash Bros. Club',d:'I run the club and its monthly tournament, Best of the Nest. Membership has grown 50% year over year.',tags:['President','2024\u2013present']},
+ {u:'beyond-chao-college-improvements.html',t:'Chao College Improvements',d:'I manage a $14K fund that makes our residential college a better place to live.',tags:['Improvements Rep','2026\u2013present']},
+ {u:'beyond-chao-college-powderpuff.html',t:'Chao College Powderpuff',d:'I coach Chao College\u2019s powderpuff football team.',tags:['Coach']}
 ];
 const skills=[
  ['Boards & Compute','ESP32, Jetson Nano, Raspberry Pi & Pico, Arduino'],
@@ -255,14 +248,14 @@ const art={
  fan:`<rect x="34" y="62" width="76" height="76" rx="8" fill="${S.deep}"/><rect x="34" y="62" width="76" height="12" rx="6" fill="#2f6680"/><circle cx="72" cy="104" r="26" fill="${S.ink}"/>${[0,72,144,216,288].map(r=>`<path d="M72 104 q4-20 16-22 q-2 14-16 22z" fill="#9fb3bd" transform="rotate(${r} 72 104)"/>`).join('')}<circle cx="72" cy="104" r="5" fill="${S.gold}"/><path d="M110 88 H190 L226 66 V142 L190 120 H110z" fill="#b0bec5"/><path d="M110 88 H190 L226 66 V76 L190 98 H110z" fill="#d5dde1"/>${[80,104,128].map(y=>`<path d="M236 ${y} q18 -8 36 0 t36 0" fill="none" stroke="${S.slate}" stroke-width="4" stroke-linecap="round"/>`).join('')}`,
  drive:`<path d="M130 120 C150 120 150 96 172 96" fill="none" stroke="${S.ink}" stroke-width="5"/><rect x="50" y="26" width="80" height="130" rx="8" fill="${S.deep}"/><rect x="50" y="26" width="80" height="12" rx="6" fill="#2f6680"/><rect x="62" y="50" width="56" height="28" rx="3" fill="${S.ink}"/><text x="90" y="70" text-anchor="middle" font-family="monospace" font-size="14" fill="${S.red}">1500</text>${[92,106,120,134].map(y=>`<rect x="62" y="${y}" width="56" height="6" rx="3" fill="#163746"/>`).join('')}<rect x="172" y="70" width="86" height="54" rx="8" fill="#4a5a63"/><rect x="172" y="70" width="86" height="12" rx="6" fill="#6b7b84"/>${[188,204,220,236].map(x=>`<rect x="${x}" y="70" width="4" height="54" fill="#3a4850"/>`).join('')}<rect x="258" y="88" width="28" height="18" rx="3" fill="#9fb3bd"/><rect x="286" y="93" width="16" height="8" fill="#cfd8dc"/><path d="M300 60 l8-14 M300 134 l8 14" stroke="${S.gold}" stroke-width="3" stroke-linecap="round"/>`
 };
-const card=p=>`<article class="card">${p.img?`<img class="shot" src="${p.img}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`:`<svg viewBox="0 0 320 180" aria-hidden="true">${art[p.k]}</svg>`}<div class="body"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="more" href="project-${p.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.html">Learn more</a></div></article>`;
+const card=p=>`<article class="card">${p.img?`<img class="shot" src="${p.img}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`:p.k?`<svg viewBox="0 0 320 180" aria-hidden="true">${art[p.k]}</svg>`:''}<div class="body"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="more" href="${p.u||`project-${p.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.html`}">Learn more</a></div></article>`;
 document.getElementById('ee').innerHTML=ee.map(card).join('');
 document.getElementById('ai').innerHTML=ai.map(card).join('');
 document.getElementById('jobs').innerHTML=jobs.map(([lg,o,r,dt,x])=>`<div class="job"><div class="org"><img src="${lg}" alt="${o} logo" width="64" height="64"><div><h3>${o}</h3><div class="role">${r}</div><div class="when">${dt}</div></div></div><p>${x}</p></div>`).join('');
-document.getElementById('life').innerHTML=life.map(p=>`<article class="lc">${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos||'50% 50%'}">`:''}<div class="lb"><h3>${p.t}</h3><div class="role">${p.r}</div>${p.w?`<div class="when">${p.w}</div>`:''}<p>${p.d}</p></div></article>`).join('');
+document.getElementById('life').innerHTML=life.map(card).join('');
 document.getElementById('skills').innerHTML=skills.map(([h,b])=>`<div><h3>${h}</h3><p>${b}</p></div>`).join('');
 
-for(const r of ['ee','ai']){
+for(const r of ['ee','ai','life']){
   const el=document.getElementById(r),pv=document.getElementById(r+'-prev'),nx=document.getElementById(r+'-next');
   if(!el)continue;
   const nav=pv.parentElement,dots=document.createElement('div');dots.className='dots';el.after(dots);
@@ -327,7 +320,7 @@ for(const r of ['ee','ai']){
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!R&&'IntersectionObserver' in window){
   const map=[['.nav .wrap','down'],['.hero h1','up'],['.hero p','up'],['.btns.stack .btn','left'],['.portrait','zoom'],
-    ['.sec-head','up'],['.card','up'],['.job','up'],['.lc','up'],['.also','up'],['.about h2','left'],['.skills>div','up'],['footer .wrap>*','up'],
+    ['.sec-head','up'],['.card','up'],['.job','up'],['.also','up'],['.about h2','left'],['.skills>div','up'],['footer .wrap>*','up'],
     ['.rhead>*','up'],['.sheet','left'],['.ph','zoom'],['.phead','up'],['.tile','up'],
     ['.ptop>*','up'],['.hero-photo','zoom'],['.hero-pic','zoom'],['.body section','up'],['.gal figure','up'],['.pn','up']];
   const els=[];
